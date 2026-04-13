@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talk to Strangers</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Instrument+Serif&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #050505;
+    color: #e0e0e0;
+    font-family: 'JetBrains Mono', monospace;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .title-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #151515;
+    background: #050505;
+    z-index: 10;
+  }
+
+  .title-bar h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #444;
+    letter-spacing: 1px;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .progress-track {
+    width: 120px;
+    height: 2px;
+    background: #1a1a1a;
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: #5b9bd5;
+    border-radius: 1px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-text {
+    font-size: 0.7rem;
+    color: #333;
+    letter-spacing: 2px;
+  }
+
+  .card-container {
+    position: relative;
+    width: 90%;
+    max-width: 640px;
+  }
+
+  .card {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .card.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #333;
+    margin-bottom: 1.8rem;
+  }
+
+  .card-label span {
+    color: #5b9bd5;
+  }
+
+  .cue {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #888;
+    padding: 0.6rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid #151515;
+    font-weight: 300;
+    transition: all 0.2s ease;
+  }
+
+  .cue + .cue {
+    margin-top: 0.3rem;
+  }
+
+  .cue.highlight {
+    color: #e0e0e0;
+    font-weight: 400;
+    border-left-color: #5b9bd5;
+  }
+
+  .cue.quote {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.25rem;
+    color: #bbb;
+    border-left-color: #333;
+    font-style: italic;
+  }
+
+  .cue.pause {
+    color: #5b9bd5;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-left-color: transparent;
+    padding-left: 1rem;
+    margin-top: 1rem;
+  }
+
+  .cue.stat {
+    color: #d4a5a5;
+    font-weight: 400;
+    border-left-color: #d4a5a5;
+  }
+
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    background: #050505;
+    border-top: 1px solid #151515;
+  }
+
+  .nav button {
+    background: transparent;
+    color: #333;
+    border: none;
+    padding: 1.2rem 3rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .nav button:hover { color: #888; }
+  .nav button:active { color: #5b9bd5; }
+
+  .nav .divider {
+    width: 1px;
+    height: 20px;
+    background: #1a1a1a;
+  }
+
+  .hint {
+    position: fixed;
+    bottom: 4rem;
+    font-size: 0.6rem;
+    color: #1a1a1a;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="title-bar">
+  <h1>Why You Should Talk to Strangers</h1>
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div class="progress-fill" id="progress" style="width: 20%"></div>
+    </div>
+    <span class="progress-text" id="counter">1 / 5</span>
+  </div>
+</div>
+
+<div class="card-container">
+
+  <div class="card active" id="card-1">
+    <div class="card-label"><span>01</span> intro</div>
+    <div class="cue quote">"When was the last time a stranger made you laugh? Made you think about something differently?"</div>
+    <div class="cue">Now think about the last time you put in headphones or looked at your phone specifically to AVOID that kind of moment.</div>
+    <div class="cue highlight">Credibility: I have social anxiety. Giving this speech right now is honestly hard for me. But I started making a point to actually talk to people around me, and what I found changed how I see people.</div>
+    <div class="cue">We're surrounded by strangers every day -- in class, in line, walking across campus -- and most of us go out of our way to avoid them.</div>
+    <div class="cue highlight">Thesis: Most of us have stopped talking to strangers -- not because anyone told us to, but because it's easier to look at our phones. And that habit is making us lonelier, less happy, and more disconnected.</div>
+    <div class="cue">Preview: (1) we actually enjoy it more than we think, (2) avoiding it is feeding a loneliness crisis, (3) communities are already building solutions around it.</div>
+    <div class="cue pause">[ transition ] "to understand why, let's look at what the science actually says"</div>
+  </div>
+
+  <div class="card" id="card-2">
+    <div class="card-label"><span>02</span> claim i - we like it more than we think</div>
+    <div class="cue highlight">Nicholas Epley, University of Chicago - experiments on trains, buses, cabs</div>
+    <div class="cue stat">People who talked to the stranger next to them were significantly happier than those who sat in silence (Epley & Schroeder, 2014)</div>
+    <div class="cue">Replicated with the BBC across a larger international sample. Results held.</div>
+    <div class="cue highlight">Counter: "That's awkward, nobody wants to be bothered"</div>
+    <div class="cue">Refute: That's exactly the problem Epley found. People PREDICTED they wouldn't enjoy it. After actually having the conversation? They reported the OPPOSITE.</div>
+    <div class="cue">We skip these conversations because we ASSUME they'll be awkward. Not because they actually are.</div>
+    <div class="cue pause">[ transition ] "so if it makes us happier, what happens when we stop doing it?"</div>
+  </div>
+
+  <div class="card" id="card-3">
+    <div class="card-label"><span>03</span> claim ii - loneliness epidemic</div>
+    <div class="cue stat">APA (2024): 1 in 3 Americans feels lonely every week. 30% of ages 18-34 feel lonely every day.</div>
+    <div class="cue">Young adults hit hardest - transitional stage, separating from parents, no established networks.</div>
+    <div class="cue stat">Surgeon General (2023): loneliness = public health crisis. Social isolation raises heart disease, stroke, premature death at rates of smoking 15 cigarettes a day.</div>
+    <div class="cue highlight">This is not just emotional. It's medical. Small daily interactions with strangers are one of the simplest ways to fight it.</div>
+    <div class="cue pause">[ transition ] "the good news is people are already finding creative ways to bring conversations back"</div>
+  </div>
+
+  <div class="card" id="card-4">
+    <div class="card-label"><span>04</span> claim iii - communities are doing it</div>
+    <div class="cue highlight">Counter: "Approaching strangers is intrusive or unsafe"</div>
+    <div class="cue">Refute: Most strangers aren't threats, and avoiding everyone out of that fear costs us way more than it protects us.</div>
+    <div class="cue highlight">"Happy to Chat" benches - Allison Owen-Jones in Wales</div>
+    <div class="cue">Signs on park benches: "Sit here if you don't mind someone stopping to say hello"</div>
+    <div class="cue stat">Spread to England, Australia, Ireland, Switzerland, and the US (Architecture & Design, 2019)</div>
+    <div class="cue highlight">Personal: I still deal with social anxiety. Standing here is proof. But talking to strangers changed how I see people.</div>
+    <div class="cue">People were way nicer than I expected. That shift didn't come from a book or a therapist. It came from just saying hi.</div>
+    <div class="cue pause">[ transition ] "so we know the research supports it, the crisis demands it, and communities are already doing it"</div>
+  </div>
+
+  <div class="card" id="card-5">
+    <div class="card-label"><span>05</span> conclusion</div>
+    <div class="cue highlight">Restate: We've gotten so used to avoiding the people around us that we forgot what we're missing. Talking to strangers makes us happier than we expect, fights a loneliness crisis that's literally killing people, and communities are already proving it works.</div>
+    <div class="cue">Callback: Remember the question I asked at the beginning? When was the last time a stranger made you laugh?</div>
+    <div class="cue highlight">If you can't remember -- that's the problem.</div>
+    <div class="cue pause">[ pause - look up ]</div>
+    <div class="cue quote">"Next time you're in line, on a bench, or waiting for class - take out your headphones. Say something. You might be surprised by what happens. And honestly? So might they."</div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <button onclick="prev()">back</button>
+  <div class="divider"></div>
+  <button onclick="next()">next</button>
+</div>
+
+<span class="hint">arrow keys or tap to navigate</span>
+
+<script>
+  let current = 0;
+  const cards = document.querySelectorAll('.card');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const total = cards.length;
+
+  function show(i) {
+    cards.forEach(c => {
+      c.classList.remove('active');
+      c.style.display = 'none';
+    });
+    const card = cards[i];
+    card.style.display = 'flex';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        card.classList.add('active');
+      });
+    });
+    counter.textContent = (i + 1) + ' / ' + total;
+    progress.style.width = ((i + 1) / total * 100) + '%';
+  }
+
+  function next() { if (current < total - 1) { current++; show(current); } }
+  function prev() { if (current > 0) { current--; show(current); } }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(diff) > 50) { diff < 0 ? next() : prev(); }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why You Should Talk to Strangers</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #faf9f7;
+    --text: #1a1a1a;
+    --subtle: #6b6b6b;
+    --accent: #2d5a7b;
+    --accent-light: #e8f0f6;
+    --warm: #c45d3e;
+    --warm-light: #fdf0ec;
+    --border: #e5e2dd;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .slide {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    padding: 4rem 6rem;
+    flex-direction: column;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .slide.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  .slide-title {
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(160deg, #faf9f7 0%, #f0ede8 100%);
+  }
+
+  .slide-title h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text);
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+  }
+
+  .slide-title .subtitle {
+    font-size: 1.1rem;
+    color: var(--subtle);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .slide-title .author {
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: var(--subtle);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .slide-title .line {
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    margin: 1.5rem auto;
+    border-radius: 2px;
+  }
+
+  .slide-quote {
+    align-items: center;
+    text-align: center;
+    background: var(--accent);
+    color: white;
+  }
+
+  .slide-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-style: italic;
+    line-height: 1.5;
+    max-width: 750px;
+    font-weight: 400;
+  }
+
+  .slide-quote .attribution {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    font-weight: 500;
+  }
+
+  .slide-stat {
+    background: var(--bg);
+  }
+
+  .slide-stat .section-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 2rem;
+  }
+
+  .slide-stat h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    line-height: 1.3;
+    max-width: 700px;
+  }
+
+  .stat-grid {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+
+  .stat-card {
+    flex: 1;
+    padding: 2rem;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .stat-card .number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+
+  .stat-card.warn .number {
+    color: var(--warm);
+  }
+
+  .stat-card .label {
+    font-size: 0.9rem;
+    color: var(--subtle);
+    line-height: 1.5;
+  }
+
+  .stat-card .source {
+    margin-top: 1rem;
+    font-size: 0.7rem;
+    color: #aaa;
+    font-style: italic;
+  }
+
+  .slide-split {
+    flex-direction: row;
+    padding: 0;
+    background: var(--bg);
+  }
+
+  .slide-split .left {
+    flex: 1;
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .slide-split .right {
+    flex: 1;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+  }
+
+  .slide-split .section-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 2rem;
+  }
+
+  .slide-split h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .slide-split .description {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--subtle);
+  }
+
+  .bench-visual {
+    text-align: center;
+  }
+
+  .bench-visual .sign {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--accent);
+    background: white;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    border: 2px solid var(--accent);
+    max-width: 320px;
+    margin: 0 auto;
+    line-height: 1.5;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .bench-visual .countries {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--subtle);
+    letter-spacing: 1px;
+  }
+
+  .slide-end {
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(160deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: white;
+  }
+
+  .slide-end h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.3;
+    max-width: 650px;
+    margin-bottom: 2rem;
+  }
+
+  .slide-end .cta {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    max-width: 550px;
+    line-height: 1.7;
+  }
+
+  .slide-end .line {
+    width: 60px;
+    height: 3px;
+    background: var(--warm);
+    margin: 2rem auto;
+    border-radius: 2px;
+  }
+
+  .slide-refs {
+    background: var(--bg);
+    justify-content: flex-start;
+    padding-top: 5rem;
+  }
+
+  .slide-refs h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .slide-refs .ref {
+    font-size: 0.85rem;
+    color: var(--subtle);
+    line-height: 1.8;
+    padding-left: 2rem;
+    text-indent: -2rem;
+    margin-bottom: 0.8rem;
+    max-width: 800px;
+  }
+
+  .nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    z-index: 100;
+  }
+
+  .nav-bar .slide-count {
+    font-size: 0.75rem;
+    color: #999;
+    letter-spacing: 2px;
+    font-weight: 500;
+  }
+
+  .nav-bar .dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .nav-bar .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .nav-bar .dot.active {
+    background: var(--accent);
+    transform: scale(1.2);
+  }
+
+  .slide-quote .nav-bar .slide-count,
+  .slide-end .nav-bar .slide-count { color: rgba(255,255,255,0.4); }
+  .slide-quote .nav-bar .dot,
+  .slide-end .nav-bar .dot { background: rgba(255,255,255,0.25); }
+  .slide-quote .nav-bar .dot.active,
+  .slide-end .nav-bar .dot.active { background: white; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: Title -->
+<div class="slide slide-title active">
+  <h1>Why You Should Talk to Strangers</h1>
+  <div class="line"></div>
+  <p class="subtitle">The science of connection in a disconnected world</p>
+  <p class="author">Caleb Tinner</p>
+</div>
+
+<!-- SLIDE 2: Opening question -->
+<div class="slide slide-quote">
+  <blockquote>"When was the last time a stranger made you laugh? Made you think about something differently?"</blockquote>
+  <p class="attribution">Think about it.</p>
+</div>
+
+<!-- SLIDE 3: The Research -->
+<div class="slide slide-stat">
+  <div class="section-tag">The Research</div>
+  <h2>We enjoy talking to strangers far more than we predict.</h2>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="number">Happier</div>
+      <div class="label">Commuters who talked to a stranger enjoyed their ride <strong>significantly more</strong> than those who sat in silence</div>
+      <div class="source">Epley & Schroeder, 2014 - University of Chicago</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">Wrong</div>
+      <div class="label">People <strong>predicted</strong> they wouldn't enjoy it. After the conversation, they reported the <strong>opposite.</strong></div>
+      <div class="source">Replicated internationally with the BBC</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: The Crisis -->
+<div class="slide slide-stat">
+  <div class="section-tag">The Crisis</div>
+  <h2>When we stop connecting, the consequences are medical.</h2>
+  <div class="stat-grid">
+    <div class="stat-card warn">
+      <div class="number">1 in 3</div>
+      <div class="label">Americans feel lonely <strong>every week</strong></div>
+      <div class="source">American Psychiatric Association, 2024</div>
+    </div>
+    <div class="stat-card warn">
+      <div class="number">30%</div>
+      <div class="label">of adults ages 18-34 feel lonely <strong>every day</strong></div>
+      <div class="source">APA, 2024</div>
+    </div>
+    <div class="stat-card warn">
+      <div class="number">15</div>
+      <div class="label">cigarettes a day -- the health equivalent of chronic social isolation</div>
+      <div class="source">U.S. Surgeon General Advisory, 2023</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: The Solution -->
+<div class="slide slide-split">
+  <div class="left">
+    <div class="section-tag">The Solution</div>
+    <h2>Communities are already building connection back in.</h2>
+    <p class="description">In Wales, Allison Owen-Jones started the "Happy to Chat" bench movement -- simple signs on park benches inviting conversation. The idea has since spread across the world.</p>
+  </div>
+  <div class="right">
+    <div class="bench-visual">
+      <div style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--accent); font-weight:700; margin-bottom:1.5rem; letter-spacing:1px;">THE HAPPY TO CHAT BENCH</div>
+      <div class="sign">"Sit here if you don't mind someone stopping to say hello."</div>
+      <p class="countries">Wales - England - Australia - Ireland - Switzerland - United States</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: Call to Action -->
+<div class="slide slide-end">
+  <h2>Take out your headphones. Say something.</h2>
+  <div class="line"></div>
+  <p class="cta">You might be surprised by what happens.<br>And honestly? So might they.</p>
+</div>
+
+<!-- SLIDE 7: References -->
+<div class="slide slide-refs">
+  <h2>Works Cited</h2>
+  <p class="ref">American Psychiatric Association. (2024, January 30). New APA poll: One in three Americans feels lonely every week. <em>Psychiatry.org.</em></p>
+  <p class="ref">Epley, N., & Schroeder, J. (2014). Mistakenly seeking solitude. <em>Journal of Experimental Psychology: General, 143</em>(5), 1980-1999.</p>
+  <p class="ref">"Happy to chat" benches designed to tackle social loneliness. (2019). <em>Architecture & Design.</em></p>
+  <p class="ref">Office of the Surgeon General. (2023). Our epidemic of loneliness and isolation: The U.S. Surgeon General's advisory on the healing effects of social connection and community. U.S. Department of Health and Human Services.</p>
+</div>
+
+<div class="nav-bar">
+  <span class="slide-count" id="counter">1 / 7</span>
+  <div class="dots" id="dots"></div>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  const counter = document.getElementById('counter');
+  const dotsContainer = document.getElementById('dots');
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goTo(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  function goTo(i) {
+    slides[current].classList.remove('active');
+    slides[current].style.display = 'none';
+    current = i;
+    const slide = slides[current];
+    slide.style.display = 'flex';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        slide.classList.add('active');
+      });
+    });
+    counter.textContent = (current + 1) + ' / ' + total;
+    document.querySelectorAll('.dot').forEach((d, idx) => {
+      d.classList.toggle('active', idx === current);
+    });
+  }
+
+  function next() { if (current < total - 1) goTo(current + 1); }
+  function prev() { if (current > 0) goTo(current - 1); }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(diff) > 50) { diff < 0 ? next() : prev(); }
+  });
+</script>
+
+</body>
+</html>
