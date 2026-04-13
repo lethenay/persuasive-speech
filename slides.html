@@ -320,6 +320,39 @@
     font-weight: 500;
   }
 
+  .fullscreen-btn {
+    background: transparent;
+    border: 1px solid #ccc;
+    color: #999;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .fullscreen-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .slide-quote .fullscreen-btn,
+  .slide-end .fullscreen-btn {
+    border-color: rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.5);
+  }
+
+  .slide-quote .fullscreen-btn:hover,
+  .slide-end .fullscreen-btn:hover {
+    background: white;
+    border-color: white;
+    color: var(--accent);
+  }
+
   .nav-bar .dots {
     display: flex;
     gap: 6px;
@@ -439,6 +472,7 @@
 <div class="nav-bar">
   <span class="slide-count" id="counter">1 / 7</span>
   <div class="dots" id="dots"></div>
+  <button class="fullscreen-btn" id="fs-btn" onclick="toggleFullscreen()">Fullscreen</button>
 </div>
 
 <script>
@@ -478,6 +512,22 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+  });
+
+  function toggleFullscreen() {
+    const btn = document.getElementById('fs-btn');
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+      btn.textContent = 'Exit';
+    } else {
+      document.exitFullscreen();
+      btn.textContent = 'Fullscreen';
+    }
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    const btn = document.getElementById('fs-btn');
+    btn.textContent = document.fullscreenElement ? 'Exit' : 'Fullscreen';
   });
 
   let touchStartX = 0;
